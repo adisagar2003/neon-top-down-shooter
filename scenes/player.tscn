@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dm83mkcn1jyvx"]
+
+[ext_resource type="Script" uid="uid://3m212gn7wpix" path="res://src/player/player.gd" id="1_y4r1p"]
+[ext_resource type="Script" uid="uid://cd4uu8u5f5jpl" path="res://src/core/model_rig.gd" id="2_d2wvv"]
+[ext_resource type="PackedScene" uid="uid://du4c2jx3merxa" path="res://assets/kenney/characters/character-a.glb" id="3_3v2ag"]
+[ext_resource type="Script" uid="uid://cjkhu7f221a6f" path="res://src/player/camera_shake.gd" id="4_3v2ag"]
+[ext_resource type="Script" uid="uid://cuw2hojwba8jm" path="res://src/player/states/player_combat_state.gd" id="6_jej6c"]
+[ext_resource type="Script" uid="uid://dvm5c2wfyxxdm" path="res://src/core/state_machine.gd" id="6_oprun"]
+[ext_resource type="Script" uid="uid://buop7maclqlx7" path="res://src/player/states/player_dash_state.gd" id="7_f1ej7"]
+[ext_resource type="Script" uid="uid://c8y8vnuifytft" path="res://src/player/states/player_dead_state.gd" id="8_oprun"]
+[ext_resource type="Script" uid="uid://dhwbowldw6k7k" path="res://src/combat/health.gd" id="9_a8ls1"]
+[ext_resource type="Script" uid="uid://tociqvg1sg5i" path="res://src/combat/weapon.gd" id="10_qfm1y"]
+[ext_resource type="PackedScene" uid="uid://c11n6aubl1r3e" path="res://scenes/projectile.tscn" id="11_fulsm"]
+[ext_resource type="PackedScene" uid="uid://bpx1d20kbf57a" path="res://assets/kenney/blasters/blaster-b.glb" id="12_4r5pv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_60mlk"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4ail"]
+render_priority = 2
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.2, 0.98, 1, 0.95)
+
+[sub_resource type="TorusMesh" id="TorusMesh_a38lo"]
+inner_radius = 0.62
+outer_radius = 0.8
+rings = 4
+ring_segments = 18
+
+[node name="Player" type="CharacterBody3D" unique_id=1834063477]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_y4r1p")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2052091013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_60mlk")
+
+[node name="Rig" type="Node3D" parent="." unique_id=588770869]
+script = ExtResource("2_d2wvv")
+model_scene = ExtResource("3_3v2ag")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1878574474]
+transform = Transform3D(1, 0, 0, 0, 0.43837115, 0.89879405, 0, -0.89879405, 0.43837115, 0, 27, 14)
+current = true
+fov = 60.0
+script = ExtResource("4_3v2ag")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1377313789]
+script = ExtResource("6_oprun")
+initial_state = NodePath("Combat")
+
+[node name="Combat" type="Node" parent="StateMachine" unique_id=138591874]
+script = ExtResource("6_jej6c")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=516691210]
+script = ExtResource("7_f1ej7")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=2141252322]
+script = ExtResource("8_oprun")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=2097161590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_i4ail")
+mesh = SubResource("TorusMesh_a38lo")
+
+[node name="Health" type="Node" parent="." unique_id=1241146445]
+script = ExtResource("9_a8ls1")
+
+[node name="Aim" type="Node3D" parent="." unique_id=1434716322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="Weapon" type="Node3D" parent="Aim" unique_id=1603071532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.1, 0.3)
+script = ExtResource("10_qfm1y")
+projectile_scene = ExtResource("11_fulsm")
+muzzle_offset = Vector3(0, 0, 0.8)
+model_scene = ExtResource("12_4r5pv")

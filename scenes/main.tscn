@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dkrqfb52m8uqu"]
+
+[ext_resource type="Script" uid="uid://wevdeygcs5cr" path="res://src/main.gd" id="1_choun"]
+[ext_resource type="PackedScene" uid="uid://dm83mkcn1jyvx" path="res://scenes/player.tscn" id="2_ya4ey"]
+[ext_resource type="Script" path="res://src/city/city_builder.gd" id="3_eb6dy"]
+[ext_resource type="Resource" path="res://data/city_downtown.tres" id="4_trceg"]
+[ext_resource type="PackedScene" uid="uid://c35cqlb0wl6j4" path="res://scenes/delivery_point.tscn" id="5_a8y0u"]
+[ext_resource type="Script" path="res://src/city/populator.gd" id="6_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://bpxfrtc5yjpe6" path="res://scenes/pedestrian.tscn" id="7_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://c0rryravuddqc" path="res://scenes/traffic_car.tscn" id="8_muem4"]
+[ext_resource type="Script" path="res://src/delivery/delivery_director.gd" id="9_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://ch0xwx57yvpqm" path="res://scenes/hud.tscn" id="10_0ld40"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gqmmt"]
+sky_top_color = Color(0.24705882, 0.43529412, 0.70980394, 1)
+sky_horizon_color = Color(0.7882353, 0.8392157, 0.8862745, 1)
+ground_bottom_color = Color(0.22745098, 0.22745098, 0.23529412, 1)
+ground_horizon_color = Color(0.7882353, 0.8392157, 0.8862745, 1)
+
+[sub_resource type="Sky" id="Sky_yc10j"]
+sky_material = SubResource("ProceduralSkyMaterial_gqmmt")
+
+[sub_resource type="Environment" id="Environment_jscy8"]
+background_mode = 2
+sky = SubResource("Sky_yc10j")
+ambient_light_source = 3
+ambient_light_energy = 0.85
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.7254902, 0.78431374, 0.84705883, 1)
+fog_density = 0.0012
+
+[node name="Main" type="Node3D" unique_id=1171897662]
+script = ExtResource("1_choun")
+player_scene = ExtResource("2_ya4ey")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=233517935]
+environment = SubResource("Environment_jscy8")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=584301303]
+transform = Transform3D(0.7880108, 0.48514786, -0.37903908, 0, 0.6156615, 0.7880107, 0.6156615, -0.62096095, 0.4851479, 0, 0, 0)
+light_color = Color(1, 0.9529412, 0.8784314, 1)
+light_energy = 1.3
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="City" type="Node3D" parent="." unique_id=702208912]
+script = ExtResource("3_eb6dy")
+layout = ExtResource("4_trceg")
+delivery_point_scene = ExtResource("5_a8y0u")
+
+[node name="Populator" type="Node3D" parent="." unique_id=1512636119]
+script = ExtResource("6_jkv2x")
+pedestrian_scene = ExtResource("7_jbj1t")
+traffic_car_scene = ExtResource("8_muem4")
+character_models = Array[String](["res://assets/kenney/characters/character-b.glb", "res://assets/kenney/characters/character-c.glb", "res://assets/kenney/characters/character-d.glb", "res://assets/kenney/characters/character-e.glb", "res://assets/kenney/characters/character-f.glb", "res://assets/kenney/characters/character-g.glb", "res://assets/kenney/characters/character-h.glb", "res://assets/kenney/characters/character-i.glb", "res://assets/kenney/characters/character-j.glb", "res://assets/kenney/characters/character-k.glb", "res://assets/kenney/characters/character-l.glb", "res://assets/kenney/characters/character-m.glb", "res://assets/kenney/characters/character-n.glb", "res://assets/kenney/characters/character-o.glb", "res://assets/kenney/characters/character-p.glb", "res://assets/kenney/characters/character-q.glb", "res://assets/kenney/characters/character-r.glb"])
+car_models = Array[String](["res://assets/kenney/cars/sedan.glb", "res://assets/kenney/cars/suv.glb", "res://assets/kenney/cars/van.glb", "res://assets/kenney/cars/taxi.glb", "res://assets/kenney/cars/delivery.glb", "res://assets/kenney/cars/truck.glb", "res://assets/kenney/cars/police.glb", "res://assets/kenney/cars/ambulance.glb", "res://assets/kenney/cars/garbage-truck.glb", "res://assets/kenney/cars/hatchback-sports.glb"])
+
+[node name="DeliveryDirector" type="Node" parent="." unique_id=457522793]
+script = ExtResource("9_dp3eg")
+
+[node name="Hud" parent="." unique_id=1199796378 instance=ExtResource("10_0ld40")]

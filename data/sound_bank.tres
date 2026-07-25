@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SoundBank" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://src/audio/sound_bank.gd" id="1_bank"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/laserSmall_000.ogg" id="2_l0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/laserSmall_001.ogg" id="3_l1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/laserSmall_002.ogg" id="4_l2"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/laserSmall_003.ogg" id="5_l3"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/impactMetal_000.ogg" id="6_h0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/impactMetal_002.ogg" id="7_h1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/impactMetal_004.ogg" id="8_h2"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/explosionCrunch_000.ogg" id="9_d0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/explosionCrunch_002.ogg" id="10_d1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/explosionCrunch_004.ogg" id="11_d2"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/lowFrequency_explosion_000.ogg" id="12_p0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/forceField_002.ogg" id="13_p1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/thrusterFire_000.ogg" id="14_dash0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/thrusterFire_003.ogg" id="15_dash1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/footstep_concrete_000.ogg" id="16_f0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/footstep_concrete_002.ogg" id="17_f1"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/footstep_concrete_004.ogg" id="18_f2"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/computerNoise_001.ogg" id="19_w0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/lowFrequency_explosion_001.ogg" id="20_over"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/spaceEngineLow_003.ogg" id="21_amb"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/confirmation_001.ogg" id="22_ui0"]
+[ext_resource type="AudioStream" path="res://assets/kenney/audio/tick_002.ogg" id="23_ui1"]
+
+[resource]
+script = ExtResource("1_bank")
+laser = Array[AudioStream]([ExtResource("2_l0"), ExtResource("3_l1"), ExtResource("4_l2"), ExtResource("5_l3")])
+enemy_hit = Array[AudioStream]([ExtResource("6_h0"), ExtResource("7_h1"), ExtResource("8_h2")])
+enemy_death = Array[AudioStream]([ExtResource("9_d0"), ExtResource("10_d1"), ExtResource("11_d2")])
+player_hurt = Array[AudioStream]([ExtResource("12_p0"), ExtResource("13_p1")])
+dash = Array[AudioStream]([ExtResource("14_dash0"), ExtResource("15_dash1")])
+footstep = Array[AudioStream]([ExtResource("16_f0"), ExtResource("17_f1"), ExtResource("18_f2")])
+wave_start = Array[AudioStream]([ExtResource("19_w0")])
+run_over = Array[AudioStream]([ExtResource("20_over")])
+ui_click = Array[AudioStream]([ExtResource("22_ui0"), ExtResource("23_ui1")])
+ambience = ExtResource("21_amb")

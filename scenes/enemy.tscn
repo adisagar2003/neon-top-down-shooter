@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://n1x43d60kswp"]
+
+[ext_resource type="Script" uid="uid://ria368otv122" path="res://src/enemy/enemy.gd" id="1_md484"]
+[ext_resource type="Script" uid="uid://cd4uu8u5f5jpl" path="res://src/core/model_rig.gd" id="2_ipns3"]
+[ext_resource type="PackedScene" uid="uid://bmv46yyvybeb4" path="res://assets/kenney/characters/character-e.glb" id="3_8qclf"]
+[ext_resource type="Script" uid="uid://dhwbowldw6k7k" path="res://src/combat/health.gd" id="4_w8i8w"]
+[ext_resource type="Script" uid="uid://dvm5c2wfyxxdm" path="res://src/core/state_machine.gd" id="5_otmr2"]
+[ext_resource type="Script" uid="uid://yv0n7vk85wqo" path="res://src/enemy/states/enemy_spawn_state.gd" id="6_wtq4b"]
+[ext_resource type="Script" uid="uid://b20lxafevpkts" path="res://src/enemy/states/enemy_chase_state.gd" id="7_j0cyh"]
+[ext_resource type="Script" uid="uid://bv6rn1cthvgnn" path="res://src/enemy/states/enemy_die_state.gd" id="8_g0wcc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s1ycm"]
+radius = 0.42
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shcg2"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(1, 0.15, 0.7, 0.95)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ile5s"]
+inner_radius = 0.57
+outer_radius = 0.75
+rings = 4
+ring_segments = 14
+
+[node name="Enemy" type="CharacterBody3D" unique_id=587229541]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_md484")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=644195191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_s1ycm")
+
+[node name="Rig" type="Node3D" parent="." unique_id=537772216]
+script = ExtResource("2_ipns3")
+model_scene = ExtResource("3_8qclf")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=866357489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_shcg2")
+mesh = SubResource("TorusMesh_ile5s")
+
+[node name="Health" type="Node" parent="." unique_id=1537980135]
+script = ExtResource("4_w8i8w")
+
+[node name="StateMachine" type="Node" parent="." unique_id=801260815]
+script = ExtResource("5_otmr2")
+initial_state = NodePath("Spawn")
+
+[node name="Spawn" type="Node" parent="StateMachine" unique_id=1932580105]
+script = ExtResource("6_wtq4b")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=299523862]
+script = ExtResource("7_j0cyh")
+
+[node name="Die" type="Node" parent="StateMachine" unique_id=1018646551]
+script = ExtResource("8_g0wcc")

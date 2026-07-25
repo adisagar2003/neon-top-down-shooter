@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dc0g0xmi57w3c"]
+
+[ext_resource type="Script" uid="uid://wevdeygcs5cr" path="res://src/main.gd" id="1_naajo"]
+[ext_resource type="PackedScene" uid="uid://dm83mkcn1jyvx" path="res://scenes/player.tscn" id="2_41jku"]
+[ext_resource type="Script" uid="uid://ckwgjmxhagi5j" path="res://src/arena/arena_builder.gd" id="3_k1k1x"]
+[ext_resource type="Resource" path="res://data/arena_neon.tres" id="4_ajq0i"]
+[ext_resource type="Script" uid="uid://h34joi8v42bt" path="res://src/enemy/wave_director.gd" id="5_8vbsj"]
+[ext_resource type="PackedScene" uid="uid://n1x43d60kswp" path="res://scenes/enemy.tscn" id="6_xsx6r"]
+[ext_resource type="Resource" path="res://data/enemy_runner.tres" id="7_ixwup"]
+[ext_resource type="Resource" path="res://data/enemy_brute.tres" id="8_a43o1"]
+[ext_resource type="PackedScene" uid="uid://ch0xwx57yvpqm" path="res://scenes/hud.tscn" id="9_ow1aj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_naajo"]
+sky_top_color = Color(0.023529412, 0.019607844, 0.05882353, 1)
+sky_horizon_color = Color(0.19215687, 0.0627451, 0.24705882, 1)
+ground_bottom_color = Color(0.019607844, 0.019607844, 0.043137256, 1)
+ground_horizon_color = Color(0.19215687, 0.0627451, 0.24705882, 1)
+
+[sub_resource type="Sky" id="Sky_41jku"]
+sky_material = SubResource("ProceduralSkyMaterial_naajo")
+
+[sub_resource type="Environment" id="Environment_k1k1x"]
+background_mode = 2
+sky = SubResource("Sky_41jku")
+ambient_light_source = 3
+ambient_light_color = Color(0.23137255, 0.3019608, 0.52156866, 1)
+ambient_light_energy = 1.05
+tonemap_mode = 3
+tonemap_white = 4.0
+glow_enabled = true
+glow_intensity = 1.0
+glow_strength = 1.1
+glow_bloom = 0.18
+glow_blend_mode = 0
+glow_hdr_threshold = 0.95
+fog_enabled = true
+fog_light_color = Color(0.13333334, 0.08235294, 0.2509804, 1)
+fog_density = 0.008
+fog_sky_affect = 0.3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.007
+volumetric_fog_albedo = Color(0.2, 0.14117648, 0.36078432, 1)
+volumetric_fog_emission = Color(0.08235294, 0.047058824, 0.16470589, 1)
+
+[node name="Main" type="Node3D" unique_id=1750864599]
+script = ExtResource("1_naajo")
+player_scene = ExtResource("2_41jku")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2122161248]
+environment = SubResource("Environment_k1k1x")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=438564254]
+transform = Transform3D(0.8290376, -0.47422248, 0.29632708, 0, 0.52991927, 0.8480481, -0.5591929, -0.7030638, 0.439323, 0, 0, 0)
+light_color = Color(0.62352943, 0.7529412, 1, 1)
+light_energy = 0.95
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="Arena" type="Node3D" parent="." unique_id=478117128]
+script = ExtResource("3_k1k1x")
+layout = ExtResource("4_ajq0i")
+
+[node name="WaveDirector" type="Node" parent="." unique_id=1205500887]
+script = ExtResource("5_8vbsj")
+enemy_scene = ExtResource("6_xsx6r")
+runner_type = ExtResource("7_ixwup")
+brute_type = ExtResource("8_a43o1")
+
+[node name="Hud" parent="." unique_id=1199796378 instance=ExtResource("9_ow1aj")]

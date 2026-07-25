@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ArenaLayout" format=3 uid="uid://55p8fkgbxad3"]
+
+[ext_resource type="Script" uid="uid://01eegihftkuo" path="res://src/arena/arena_layout.gd" id="1_arena"]
+
+[resource]
+script = ExtResource("1_arena")
+plaza_extent = 27.0
+neon_grid_spacing = 9.0
+tower_models = Array[String](["res://assets/kenney/industrial/building-a.glb", "res://assets/kenney/industrial/building-b.glb", "res://assets/kenney/industrial/building-c.glb", "res://assets/kenney/industrial/building-d.glb", "res://assets/kenney/industrial/building-e.glb", "res://assets/kenney/industrial/building-f.glb", "res://assets/kenney/industrial/building-g.glb", "res://assets/kenney/industrial/building-h.glb", "res://assets/kenney/industrial/building-i.glb", "res://assets/kenney/industrial/building-j.glb", "res://assets/kenney/industrial/building-k.glb", "res://assets/kenney/industrial/building-l.glb", "res://assets/kenney/industrial/building-m.glb", "res://assets/kenney/industrial/building-n.glb", "res://assets/kenney/industrial/building-o.glb", "res://assets/kenney/industrial/building-p.glb", "res://assets/kenney/industrial/building-q.glb", "res://assets/kenney/industrial/building-r.glb", "res://assets/kenney/industrial/building-s.glb", "res://assets/kenney/industrial/building-t.glb"])
+cover_models = Array[String](["res://assets/kenney/blasters/crate-medium.glb", "res://assets/kenney/blasters/crate-small.glb", "res://assets/kenney/blasters/crate-wide.glb", "res://assets/kenney/industrial/detail-tank.glb", "res://assets/kenney/industrial/chimney-small.glb", "res://assets/kenney/blasters/target-large.glb"])
+car_models = Array[String](["res://assets/kenney/cars/sedan.glb", "res://assets/kenney/cars/van.glb", "res://assets/kenney/cars/truck-flat.glb", "res://assets/kenney/cars/police.glb", "res://assets/kenney/cars/taxi.glb"])
+tower_height = 22.0
+south_height = 6.0
+building_footprint = 13.0
+building_spacing = 15.0
+cover_count = 10
+car_count = 4
+steam_vents = 3

@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# macOS metadata (this project lives on an exFAT volume, which spawns ._* forks)
+._*
+.DS_Store

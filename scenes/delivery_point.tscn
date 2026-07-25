@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c35cqlb0wl6j4"]
+
+[ext_resource type="Script" path="res://src/delivery/delivery_point.gd" id="1_gwo0t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfesq"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.15, 0.35)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b4rl6"]
+top_radius = 0.75
+bottom_radius = 0.75
+height = 16.0
+radial_segments = 12
+rings = 1
+
+[node name="DeliveryPoint" type="Node3D" unique_id=1696624385]
+script = ExtResource("1_gwo0t")
+address = null
+beacon_height = null
+
+[node name="Beacon" type="MeshInstance3D" parent="." unique_id=773516910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+material_override = SubResource("StandardMaterial3D_nfesq")
+mesh = SubResource("CylinderMesh_b4rl6")
+
+[node name="Label" type="Label3D" parent="." unique_id=2014814263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+pixel_size = 0.015
+billboard = 1
+no_depth_test = true
+text = "Address"
+font_size = 96
+outline_size = 32
